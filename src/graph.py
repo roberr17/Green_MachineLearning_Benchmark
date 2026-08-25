@@ -405,14 +405,14 @@ def main():
     df = load_data()
     if df is None: return
     
-    print("📊 Generando 4.1. Visión Macro...")
+    print("Generando 4.1. Visión Macro...")
     plot_4_1_macro(df)
     
     map_modelos = {'LogisticRegression': '4.2', 'KNN': '4.3', 'RandomForest': '4.4', 'SVM': '4.5', 'GradientBoosting': '4.6'}
     
     for mod in df['Modelo'].unique():
         prefix = map_modelos.get(mod, '4.X')
-        print(f"🔬 Procesando {prefix} Análisis Individual: {mod}...")
+        print(f"Procesando {prefix} Análisis Individual: {mod}...")
         plot_model_analysis(df, mod, prefix)
             
     print("4.7 - Tradeoff")

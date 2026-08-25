@@ -22,6 +22,9 @@ def load_and_preprocess_completo(filepath, random_state, tipo_target):
     df['G_B_A'] = df['E_anímico'].map(mapeo_likert).fillna(3)
     
     columna_target_real = 'G_B_A' 
+
+    print("\nDistribución desbalanceada:")
+    print(df[columna_target_real].value_counts().sort_index())
     
     if "3_clases" in tipo_target:
         def agrupar_3(val):
@@ -41,10 +44,10 @@ def load_and_preprocess_completo(filepath, random_state, tipo_target):
     else:
         raise ValueError(f"❌ Tipo de target no reconocido: {tipo_target}")
         
-    print(f"\n📊 Distribución de clases final para {tipo_target}:")
+    print(f"\nDistribución de clases final para {tipo_target}:")
     print(y.value_counts().sort_index())  
 
-    # 4. INGENIERÍA DE CARACTERÍSTICAS
+    # 4. Feature engeneering
     mapeo_si_no = {'Sí': 1, 'No': 0}
     if 'Luces_apagadas' in df.columns: df['Luces_apagadas_num'] = df['Luces_apagadas'].map(mapeo_si_no).fillna(0)
     if 'AACC_enc' in df.columns: df['AACC_enc_num'] = df['AACC_enc'].map(mapeo_si_no).fillna(0)
@@ -57,7 +60,7 @@ def load_and_preprocess_completo(filepath, random_state, tipo_target):
     mapeo_franja_horaria = {'09:00:00': 1, '11:00:00': 2, '13:00:00': 3, '15:00:00': 4, '17:00:00': 5, '19:00:00': 6}
     if 'HIC' in df.columns: df['FH'] = df['HIC'].map(mapeo_franja_horaria).fillna(1)
     
-    # 5. ELIMINACIÓN DE COLUMNAS BASURA Y EVITAR DATA LEAKAGE
+    # 5. eliminacion de columnas basura 
     columnas_a_eliminar = [
         'Fecha', 'HIC', 'HFC', 'Aula', 'Grupo', 'Grados', 'Mota', 'Puesto',
         'Orientacion', 'Luces_apagadas', 'AACC_enc', 'Calefacción_enc', 'Ventanas_abiertas',
@@ -71,12 +74,12 @@ def load_and_preprocess_completo(filepath, random_state, tipo_target):
     X = X.dropna(axis=1, how='all')
     X = X.fillna(X.mean()).fillna(0)
     
-    # 6. SPLIT 70/30
+    # 6.Split 70/30
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.3, random_state=random_state, stratify=stratificar
     )
     
-    # 7. ESCALADO SELECTIVO
+    # 7.Escalado selectivo
     scaler = StandardScaler()
     columnas_a_escalar = [
         'TempEXTHIC', 'TempEXTMED', 'TempEXTHFC', 'HumEXTHIC', 
