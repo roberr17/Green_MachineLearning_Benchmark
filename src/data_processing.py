@@ -1,7 +1,6 @@
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
-from imblearn.over_sampling import SMOTE
 
 def load_and_preprocess_completo(filepath, random_state, tipo_target):
     # 1. CARGA DE DATOS
